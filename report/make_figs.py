@@ -111,9 +111,9 @@ def fig_loudness_time() -> None:
         n5 = np.percentile(n1[t1 >= 0.1], 95)
         ax.axhline(n5, ls="--", lw=1.0, color="#2b6cb0", alpha=0.7)
         ax.axhline(st.max(), ls=":", lw=1.1, color="#c05621", alpha=0.8)
-        ax.annotate(f"N5 = {n5:.1f}", (0.14, n5), color="#2b6cb0", fontsize=8,
+        ax.annotate(f"N5 = {n5:.2f}", (0.14, n5), color="#2b6cb0", fontsize=8,
                     va="bottom")
-        ax.annotate(f"LTmax = {st.max():.1f}", (0.14, st.max()), color="#c05621",
+        ax.annotate(f"STmax = {st.max():.1f}", (0.14, st.max()), color="#c05621",
                     fontsize=8, va="bottom")
         ax.set_ylabel("loudness (sone)")
         ax.set_title(f"{LABEL[name]} — {title}", fontsize=9.5, loc="left")
