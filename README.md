@@ -10,6 +10,7 @@ ISO 532-1（Zwicker 时变响度）与 ISO 532-3（Moore-Glasberg-Schlittenlache
 | --- | --- |
 | `实验计划_ISO532-1_vs_ISO532-3.md` | 完整实验计划（目标、三阶段方案、输入规范、校验判据、刺激设计、统计分析、时间表）与「§5.4 已知坑」 |
 | `report/report_template.md` | 报告骨架（每节写什么、数据从哪来） |
+| `report/report.md` / `report/report.docx` | 报告正文（Markdown 唯一源 / Word 导出版） |
 
 本文档 = 项目说明 + **全部脚本用法**。
 
@@ -19,7 +20,7 @@ ISO 532-1（Zwicker 时变响度）与 ISO 532-3（Moore-Glasberg-Schlittenlache
 iso532_1/    ISO 532-1 独立工作区（官方 C 实现 + Windows exe）
 iso532_3/    ISO 532-3 独立工作区（官方 Matlab 参考实现 tv2018.m）
 shared/      跨标准共用：母带、脚本、听音数据、分析结果
-report/      报告（report.md；模板 report_template.md；图由 make_figs.py 生成）
+report/      报告（report.md → report.docx 由 make_docx.py 生成；图由 make_figs.py 生成；模板 report_template.md）
 ```
 
 两个工作区互不引用；跨区数据只走 `shared/`（分区规则见计划 §9）。
@@ -367,6 +368,16 @@ python iso532_3\src\verify_532_3.py
 ```
 
 结果：532-1 **24/24**、532-3 **38/38** 通过；明细见 `iso532_1/results/verification/verify_532_1.md` 与 `iso532_3/results/verification/verify_532_3.md`。
+
+### 七、报告与 Word 导出（`report/`）
+
+```powershell
+python report\make_figs.py     # 图 3、图 4 → report/figs/
+python report\make_docx.py     # report/report.md → report/report.docx
+```
+
+- `report.md` 是正文唯一源；`make_docx.py` 用 pandoc 转 docx，再用 python-docx 设置中文字体（正文宋体、标题黑体）、A4 页面、页脚页码、图表排版与表格列宽/字号。
+- 需要 `pandoc` 和 `python-docx`；改动 `report.md` 后重跑 `make_docx.py` 即可，脚本会覆盖 `report.docx`。
 
 ## 注意事项
 
